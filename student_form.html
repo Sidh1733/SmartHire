@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile | SmartHire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --ring: rgba(30, 64, 175, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 580px;
+            padding: 2.25rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-header {
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.01em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            margin-bottom: 0.85rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.925rem;
+            color: var(--text-main);
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        input:disabled {
+            background: #f8fafc;
+            color: #94a3b8;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px var(--ring);
+        }
+
+        .file-input {
+            padding: 0.55rem;
+            background: #f8fafc;
+        }
+
+        .btn-stack {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.925rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-submit {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            color: var(--text-main);
+        }
+
+        /* --- Submitted Profile View Card --- */
+        #summarySection {
+            display: none;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            border-radius: 20px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .summary-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .resume-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .resume-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 540px) {
+            .grid, .summary-box {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- 1. EDITABLE REGISTRATION / UPDATE FORM -->
+        <div id="formSection">
+            <div class="card-header">
+                <h2 id="formHeaderTitle">Student Registration Form</h2>
+            </div>
+
+            <form id="studentForm">
+                <div class="form-group full-width">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Rahul Desai" required>
+                </div>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="prn">PRN (Student ID)</label>
+                        <input type="text" id="prn" name="prn" placeholder="e.g. 2402001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Branch</label>
+                        <select id="branch" name="branch" required>
+                            <option value="">Select Branch</option>
+                            <option value="CSE">Computer Science & Engineering</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="CSIT">CS & IT</option>
+                            <option value="ECE">Electronics & Communication</option>
+                            <option value="Mechanical">Mechanical Engineering</option>
+                            <option value="Civil">Civil Engineering</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. name@gmail.com" required>
+                </div>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="tenth">10th %</label>
+                        <input type="number" step="0.01" min="0" max="100" id="tenth" name="tenth" placeholder="85.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="twelfth">12th / Diploma %</label>
+                        <input type="number" step="0.01" min="0" max="100" id="twelfth" name="twelfth" placeholder="80.00" required>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="cgpa">Current CGPA</label>
+                        <input type="number" step="0.01" min="0" max="10" id="cgpa" name="cgpa" placeholder="8.50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="backlogs">Active Backlogs</label>
+                        <input type="number" min="0" id="backlogs" name="backlogs" placeholder="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="resume">Resume File (PDF)</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf" class="file-input">
+                </div>
+
+                <div class="btn-stack">
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit Profile</button>
+                    <button type="button" class="btn-outline" id="cancelEditBtn" style="display: none;" onclick="showSummaryView()">Cancel</button>
+                    <button type="button" class="btn-outline" id="logoutBtnForm" onclick="logout()">Sign Out</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. SUBMITTED PROFILE SUMMARY VIEW -->
+        <div id="summarySection">
+            <div class="card-header">
+                <h2>Submitted Student Profile</h2>
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span> Profile active and saved in database
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-item">
+                    <span class="item-label">Full Name</span>
+                    <span class="item-value" id="viewName">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">PRN (Student ID)</span>
+                    <span class="item-value" id="viewPrn">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">Branch</span>
+                    <span class="item-value" id="viewBranch">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">Email Address</span>
+                    <span class="item-value" id="viewEmail">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">10th Percentage</span>
+                    <span class="item-value"><span id="viewTenth">-</span>%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">12th / Diploma %</span>
+                    <span class="item-value"><span id="viewTwelfth">-</span>%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">Current CGPA</span>
+                    <span class="item-value"><span id="viewCgpa">-</span> / 10.0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="item-label">Active Backlogs</span>
+                    <span class="item-value" id="viewBacklogs">-</span>
+                </div>
+                <div class="summary-item full-width">
+                    <span class="item-label">Uploaded Resume</span>
+                    <div id="viewResumeContainer" style="margin-top: 4px;">No file uploaded</div>
+                </div>
+            </div>
+
+            <div class="btn-stack">
+                <button type="button" class="btn-submit" onclick="enableEditMode()">✏️ Edit / Update Profile</button>
+                <button type="button" class="btn-outline" onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cachedStudentData = null;
+        const loggedInUser = sessionStorage.getItem('loggedInUser');
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!loggedInUser) {
+                window.location.href = '/login.html';
+                return;
+            }
+            await fetchProfileData(loggedInUser);
+        });
+
+        async function fetchProfileData(prn) {
+            try {
+                const res = await fetch(`/api/student?prn=${encodeURIComponent(prn)}`);
+                if (res.ok) {
+                    const student = await res.json();
+                    if (student && !student.error) {
+                        cachedStudentData = student;
+                        populateSummary(student);
+                        showSummaryView();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load profile record:", err);
+            }
+
+            // If no previous submission exists, display form with pre-filled PRN
+            document.getElementById('prn').value = loggedInUser;
+            showFormView();
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerText = 'Saving...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(document.getElementById('studentForm'));
+            
+            // Ensure PRN value is included even if the input field is disabled
+            if (document.getElementById('prn').disabled) {
+                formData.set('prn', document.getElementById('prn').value);
+            }
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (res.ok && result.success) {
+                    const prn = formData.get('prn');
+                    await fetchProfileData(prn);
+                } else {
+                    alert('Submission failed: ' + (result.error || 'Server error.'));
+                }
+            } catch (err) {
+                alert('Connection error. Verify the server is running.');
+            } finally {
+                submitBtn.innerText = 'Submit Profile';
+                submitBtn.disabled = false;
+            }
+        });
+
+        function populateSummary(data) {
+            document.getElementById('viewName').innerText = data.name;
+            document.getElementById('viewPrn').innerText = data.prn;
+            document.getElementById('viewBranch').innerText = data.branch;
+            document.getElementById('viewEmail').innerText = data.email;
+            document.getElementById('viewTenth').innerText = data.tenth;
+            document.getElementById('viewTwelfth').innerText = data.twelfth;
+            document.getElementById('viewCgpa').innerText = data.cgpa;
+            document.getElementById('viewBacklogs').innerText = data.backlogs;
+
+            const resumeContainer = document.getElementById('viewResumeContainer');
+            if (data.resume_name) {
+                resumeContainer.innerHTML = `
+                    <a class="resume-link" href="/uploads/${data.resume_name}" target="_blank">
+                        📄 View Uploaded Resume (${data.resume_name})
+                    </a>
+                `;
+            } else {
+                resumeContainer.innerText = 'No resume attached';
+            }
+        }
+
+        function showSummaryView() {
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('summarySection').style.display = 'block';
+        }
+
+        function showFormView() {
+            document.getElementById('summarySection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'block';
+        }
+
+        function enableEditMode() {
+            if (!cachedStudentData) return;
+
+            document.getElementById('name').value = cachedStudentData.name;
+            document.getElementById('prn').value = cachedStudentData.prn;
+            document.getElementById('prn').disabled = true; // Lock Primary Key
+            document.getElementById('branch').value = cachedStudentData.branch;
+            document.getElementById('email').value = cachedStudentData.email;
+            document.getElementById('tenth').value = cachedStudentData.tenth;
+            document.getElementById('twelfth').value = cachedStudentData.twelfth;
+            document.getElementById('cgpa').value = cachedStudentData.cgpa;
+            document.getElementById('backlogs').value = cachedStudentData.backlogs;
+
+            document.getElementById('formHeaderTitle').innerText = "Update Student Profile";
+            document.getElementById('submitBtn').innerText = "Save Changes";
+            document.getElementById('cancelEditBtn').style.display = 'block';
+            document.getElementById('logoutBtnForm').style.display = 'none';
+
+            showFormView();
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+</html>
