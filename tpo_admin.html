@@ -3,398 +3,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Placement Coordinator Dashboard | SmartHire</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SmartHire - Placement Coordinator Desk</title>
     <style>
-        :root {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --border: #e2e8f0;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --ring: rgba(37, 99, 235, 0.15);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 2rem;
-        }
-
-        .top-navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 1rem 1.75rem;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-
-        .brand-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-title h1 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .badge-role {
-            font-size: 0.75rem;
-            font-weight: 700;
-            background: #eff6ff;
-            color: var(--primary);
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .btn-logout {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-logout:hover {
-            background: #f1f5f9;
-            color: var(--text-main);
-        }
-
-        /* Filter Box */
-        .filter-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 1.25rem;
-            align-items: end;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 0.4rem;
-        }
-
-        input, select {
-            padding: 0.65rem 0.8rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.875rem;
-            color: var(--text-main);
-            background: #ffffff;
-            transition: all 0.2s;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 4px var(--ring);
-        }
-
-        .btn-apply {
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            padding: 0.68rem 1.25rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-            height: 38px;
-        }
-
-        .btn-apply:hover {
-            background: var(--primary-hover);
-        }
-
-        /* Results Data Table */
-        .table-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-
-        .table-header-meta {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .table-header-meta h2 {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .count-chip {
-            background: #f1f5f9;
-            color: var(--text-muted);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.875rem;
-        }
-
-        th {
-            background: #f8fafc;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.775rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.85rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        td {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid #f1f5f9;
-            color: var(--text-main);
-        }
-
-        tr:hover td {
-            background: #f8fafc;
-        }
-
-        .badge-branch {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.775rem;
-            font-weight: 600;
-            background: #f1f5f9;
-            color: #475569;
-        }
-
-        .btn-pdf {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: #eff6ff;
-            color: var(--primary);
-            text-decoration: none;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            transition: all 0.2s;
-        }
-
-        .btn-pdf:hover {
-            background: #dbeafe;
-        }
-
-        .no-pdf {
-            color: #94a3b8;
-            font-size: 0.8rem;
-        }
-
-        .empty-placeholder {
-            text-align: center;
-            padding: 3.5rem 1rem;
-            color: var(--text-muted);
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f6f9; min-height: 100vh; }
+        nav { background: #1e3c72; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-title { font-size: 20px; font-weight: bold; }
+        .logout-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .logout-btn:hover { background: #c0392b; }
+        .tabs { display: flex; background: #2a5298; padding: 0 30px; }
+        .tab-btn { background: none; border: none; color: #ccd9e8; padding: 15px 25px; font-size: 15px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: white; border-bottom-color: #f1c40f; }
+        .content { max-width: 1320px; margin: 30px auto; padding: 0 20px; }
+        .filter-panel { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .filter-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 5px; }
+        .filter-group input, .filter-group select { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        .btn-row { display: flex; gap: 10px; }
+        .filter-btn { background: #1e3c72; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .filter-btn:hover { background: #2a5298; }
+        .reset-btn { background: #64748b; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .reset-btn:hover { background: #475569; }
+        .table-panel { background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background: #1e3c72; color: white; padding: 12px 15px; white-space: nowrap; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; color: #333; vertical-align: middle; }
+        tr:hover { background: #f8f9fa; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .badge-green { background: #e8f8f0; color: #27ae60; }
+        .badge-yellow { background: #fef9e7; color: #d68910; }
+        .badge-red { background: #fdebd0; color: #c0392b; }
+        .badge-gray { background: #f2f3f4; color: #7f8c8d; }
+        .skill-tag { display: inline-block; background: #eef2ff; color: #1e3c72; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 2px 3px 2px 0; }
     </style>
 </head>
 <body>
-
-    <header class="top-navbar">
-        <div class="brand-title">
-            <h1>SmartHire</h1>
-            <span class="badge-role">TPO Administration</span>
+    <nav>
+        <div class="nav-title">SmartHire TPO Portal</div>
+        <div>
+            <span style="margin-right: 15px;">Logged in as: <strong>Admin Coordinator</strong></span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
-        <button class="btn-logout" onclick="logout()">Sign Out</button>
-    </header>
+    </nav>
 
-    <section class="filter-panel">
-        <form id="filterForm" class="filter-grid">
-            <div class="filter-group">
-                <label for="filterBranch">Department</label>
-                <select id="filterBranch">
-                    <option value="">All Departments</option>
-                    <option value="CSE">Computer Science & Engg</option>
-                    <option value="IT">Information Technology</option>
-                    <option value="CSIT">CS & IT</option>
-                    <option value="ECE">Electronics & Communication</option>
-                    <option value="Mechanical">Mechanical Engg</option>
-                    <option value="Civil">Civil Engg</option>
-                </select>
-            </div>
-            <div class="filter-group">
-                <label for="filterTenth">Min 10th %</label>
-                <input type="number" id="filterTenth" step="0.1" min="0" max="100" placeholder="e.g. 70">
-            </div>
-            <div class="filter-group">
-                <label for="filterTwelfth">Min 12th %</label>
-                <input type="number" id="filterTwelfth" step="0.1" min="0" max="100" placeholder="e.g. 70">
-            </div>
-            <div class="filter-group">
-                <label for="filterCgpa">Min CGPA</label>
-                <input type="number" id="filterCgpa" step="0.01" min="0" max="10" placeholder="e.g. 7.5">
-            </div>
-            <div class="filter-group">
-                <label for="filterBacklogs">Max Backlogs</label>
-                <input type="number" id="filterBacklogs" min="0" placeholder="e.g. 0">
-            </div>
-            <button type="submit" class="btn-apply">Filter Cohort</button>
-        </form>
-    </section>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchDesk('academic')">Academic & ATS Eligibility Desk</button>
+        <button class="tab-btn" onclick="switchDesk('behavioral')">Behavioral & Soft Skills Desk</button>
+    </div>
 
-    <main class="table-card">
-        <div class="table-header-meta">
-            <h2>Eligible Candidates</h2>
-            <span class="count-chip" id="studentCount">0 Candidates Found</span>
+    <div class="content">
+        <!-- Academic + ATS Desk -->
+        <div id="academicDesk">
+            <div class="filter-panel">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Branch</label>
+                        <select id="acadBranch">
+                            <option value="">All Engineering Branches</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Electronics and Telecommunication Engineering">Electronics and Telecommunication Engineering</option>
+                            <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                            <option value="CSIT">CSIT</option>
+                            <option value="Mechatronics Engineering">Mechatronics Engineering</option>
+                            <option value="Robotics and Automation">Robotics and Automation</option>
+                            <option value="CSE (Artificial Intelligence and Machine Learning)">CSE (Artificial Intelligence and Machine Learning)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Min CGPA</label>
+                        <input type="number" step="0.1" id="acadCgpa" placeholder="e.g. 7.0">
+                    </div>
+                    <div class="filter-group">
+                        <label>Max Backlogs</label>
+                        <input type="number" id="acadBacklogs" placeholder="e.g. 0">
+                    </div>
+                    <div class="filter-group">
+                        <label>Min 10th %</label>
+                        <input type="number" id="acadTenth" placeholder="e.g. 60">
+                    </div>
+                    <div class="filter-group">
+                        <label>Min 12th / Diploma %</label>
+                        <input type="number" id="acadTwelfth" placeholder="e.g. 60">
+                    </div>
+                    <div class="filter-group">
+                        <label>Required Skills (ATS)</label>
+                        <input type="text" id="acadSkills" placeholder="e.g. Python, SQL, React">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="filter-btn" onclick="loadAcademicStudents()">Apply Filters & ATS Match</button>
+                    <button class="reset-btn" onclick="resetAcademicFilters()">Show All Students</button>
+                </div>
+            </div>
+
+            <div class="table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PRN</th>
+                            <th>Name</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Backlogs</th>
+                            <th>10th / 12th</th>
+                            <th>Extracted Skills</th>
+                            <th>ATS Match</th>
+                            <th>Resume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="academicTableBody">
+                        <tr><td colspan="9" style="text-align: center;">Loading students...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>PRN</th>
-                        <th>Candidate Name</th>
-                        <th>Department</th>
-                        <th>Email</th>
-                        <th>10th %</th>
-                        <th>12th %</th>
-                        <th>CGPA</th>
-                        <th>Backlogs</th>
-                        <th>Resume</th>
-                    </tr>
-                </thead>
-                <tbody id="studentTableBody">
-                    <tr>
-                        <td colspan="9" class="empty-placeholder">Loading candidate records from database...</td>
-                    </tr>
-                </tbody>
-            </table>
+        <!-- Behavioral Desk -->
+        <div id="behavioralDesk" style="display: none;">
+            <div class="filter-panel">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Branch</label>
+                        <select id="behBranch">
+                            <option value="">All Engineering Branches</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Electronics and Telecommunication Engineering">Electronics and Telecommunication Engineering</option>
+                            <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                            <option value="CSIT">CSIT</option>
+                            <option value="Mechatronics Engineering">Mechatronics Engineering</option>
+                            <option value="Robotics and Automation">Robotics and Automation</option>
+                            <option value="CSE (Artificial Intelligence and Machine Learning)">CSE (Artificial Intelligence and Machine Learning)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Min SJT Score (%)</label>
+                        <input type="number" id="behScore" placeholder="e.g. 60">
+                    </div>
+                    <div class="filter-group">
+                        <label>Assessment Status</label>
+                        <select id="behStatus">
+                            <option value="any" selected>All Candidates</option>
+                            <option value="completed">Completed Tests Only</option>
+                            <option value="pending">Pending Tests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="filter-btn" onclick="loadBehavioralStudents()">Apply Soft Skill Filters</button>
+                    <button class="reset-btn" onclick="resetBehavioralFilters()">Show All Candidates</button>
+                </div>
+            </div>
+
+            <div class="table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PRN</th>
+                            <th>Name</th>
+                            <th>Branch</th>
+                            <th>SJT Score</th>
+                            <th>Corporate Readiness Tier</th>
+                            <th>Contact Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="behavioralTableBody">
+                        <tr><td colspan="6" style="text-align: center;">Loading behavioral data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </main>
+    </div>
 
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const role = sessionStorage.getItem('userRole');
-            if (role !== 'admin') {
-                window.location.href = '/login.html';
-                return;
+        const token = sessionStorage.getItem('jwtToken');
+        const role = sessionStorage.getItem('userRole');
+
+        if (!token || role !== 'admin') {
+            alert("Unauthorized. Admin access required.");
+            window.location.href = '/login.html';
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function switchDesk(desk) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs[0].classList.toggle('active', desk === 'academic');
+            tabs[1].classList.toggle('active', desk === 'behavioral');
+
+            document.getElementById('academicDesk').style.display = desk === 'academic' ? 'block' : 'none';
+            document.getElementById('behavioralDesk').style.display = desk === 'behavioral' ? 'block' : 'none';
+
+            if (desk === 'behavioral') {
+                loadBehavioralStudents();
             }
-            fetchStudents();
-        });
+        }
 
-        document.getElementById('filterForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            fetchStudents();
-        });
-
-        async function fetchStudents() {
-            const branch = document.getElementById('filterBranch').value;
-            const tenth = document.getElementById('filterTenth').value;
-            const twelfth = document.getElementById('filterTwelfth').value;
-            const cgpa = document.getElementById('filterCgpa').value;
-            const backlogs = document.getElementById('filterBacklogs').value;
+        async function loadAcademicStudents() {
+            const branch = document.getElementById('acadBranch').value.trim();
+            const cgpa = document.getElementById('acadCgpa').value.trim();
+            const backlogs = document.getElementById('acadBacklogs').value.trim();
+            const tenth = document.getElementById('acadTenth').value.trim();
+            const twelfth = document.getElementById('acadTwelfth').value.trim();
+            const skills = document.getElementById('acadSkills').value.trim();
 
             const params = new URLSearchParams();
             if (branch) params.append('branch', branch);
-            if (tenth) params.append('tenth', tenth);
-            if (twelfth) params.append('twelfth', twelfth);
             if (cgpa) params.append('cgpa', cgpa);
             if (backlogs) params.append('backlogs', backlogs);
+            if (tenth) params.append('tenth', tenth);
+            if (twelfth) params.append('twelfth', twelfth);
+            if (skills) params.append('skills', skills);
 
             try {
-                const res = await fetch(`/api/students?${params.toString()}`);
-                const students = await res.json();
-                renderTable(students);
+                const res = await fetch(`/api/students?${params.toString()}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const tbody = document.getElementById('academicTableBody');
+                tbody.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No student records found.</td></tr>';
+                    return;
+                }
+
+                data.forEach(s => {
+                    const tr = document.createElement('tr');
+                    const resumeLink = s.resume_name
+                        ? `<a href="/uploads/${encodeURIComponent(s.resume_name)}" target="_blank" style="color: #1e3c72; font-weight: bold;">View PDF</a>`
+                        : '<span style="color: #999;">Not Uploaded</span>';
+
+                    const skillList = (s.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+                    const skillsHtml = skillList.length > 0
+                        ? skillList.map(sk => `<span class="skill-tag">${escapeHtml(sk)}</span>`).join('')
+                        : '<span style="color: #999; font-size: 12px;">No skills parsed</span>';
+
+                    let atsHtml = '<span class="badge badge-gray">Enter Skills</span>';
+                    if (s.ats_score !== null && s.ats_score !== undefined) {
+                        let atsClass = 'badge-red';
+                        if (s.ats_score >= 75) atsClass = 'badge-green';
+                        else if (s.ats_score >= 40) atsClass = 'badge-yellow';
+                        atsHtml = `<span class="badge ${atsClass}">${s.ats_score}% Match</span>`;
+                    }
+
+                    tr.innerHTML = `
+                        <td><strong>${escapeHtml(s.prn)}</strong></td>
+                        <td>${escapeHtml(s.name)}</td>
+                        <td>${escapeHtml(s.branch)}</td>
+                        <td>${Number(s.cgpa).toFixed(2)}</td>
+                        <td>${escapeHtml(s.backlogs)}</td>
+                        <td>${escapeHtml(s.tenth)}% / ${escapeHtml(s.twelfth)}%</td>
+                        <td style="max-width: 240px;">${skillsHtml}</td>
+                        <td>${atsHtml}</td>
+                        <td>${resumeLink}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
             } catch (err) {
-                console.error("Error fetching student list:", err);
-                document.getElementById('studentTableBody').innerHTML = 
-                    `<tr><td colspan="9" class="empty-placeholder" style="color: #b91c1c;">Unable to connect to backend server.</td></tr>`;
+                console.error("Failed to load academic records:", err);
             }
         }
 
-        function renderTable(students) {
-            const tbody = document.getElementById('studentTableBody');
-            document.getElementById('studentCount').innerText = `${students.length} Candidates Found`;
-
-            if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="empty-placeholder">No candidates match the selected cutoff criteria.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = students.map(s => `
-                <tr>
-                    <td><strong>${s.prn}</strong></td>
-                    <td>${s.name}</td>
-                    <td><span class="badge-branch">${s.branch}</span></td>
-                    <td>${s.email}</td>
-                    <td>${s.tenth}%</td>
-                    <td>${s.twelfth}%</td>
-                    <td><strong>${s.cgpa}</strong></td>
-                    <td>${s.backlogs}</td>
-                    <td>
-                        ${s.resume_name 
-                            ? `<a class="btn-pdf" href="/uploads/${s.resume_name}" target="_blank">
-                                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                </svg>
-                                PDF
-                               </a>`
-                            : `<span class="no-pdf">None</span>`
-                        }
-                    </td>
-                </tr>
-            `).join('');
+        function resetAcademicFilters() {
+            document.getElementById('acadBranch').value = '';
+            document.getElementById('acadCgpa').value = '';
+            document.getElementById('acadBacklogs').value = '';
+            document.getElementById('acadTenth').value = '';
+            document.getElementById('acadTwelfth').value = '';
+            document.getElementById('acadSkills').value = '';
+            loadAcademicStudents();
         }
+
+        async function loadBehavioralStudents() {
+            const branch = document.getElementById('behBranch').value.trim();
+            const score = document.getElementById('behScore').value.trim();
+            const status = document.getElementById('behStatus').value.trim();
+
+            const params = new URLSearchParams();
+            if (branch) params.append('branch', branch);
+            if (score) params.append('min_score', score);
+            if (status) params.append('status', status);
+
+            try {
+                const res = await fetch(`/api/soft_skills_candidates?${params.toString()}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const tbody = document.getElementById('behavioralTableBody');
+                tbody.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No candidates matched these soft skill criteria.</td></tr>';
+                    return;
+                }
+
+                data.forEach(s => {
+                    const tr = document.createElement('tr');
+                    let badgeClass = 'badge-gray';
+                    if (s.soft_skill_score >= 80) badgeClass = 'badge-green';
+                    else if (s.soft_skill_score >= 60) badgeClass = 'badge-yellow';
+                    else if (s.soft_skill_grade !== 'Not Attempted') badgeClass = 'badge-red';
+
+                    tr.innerHTML = `
+                        <td><strong>${escapeHtml(s.prn)}</strong></td>
+                        <td>${escapeHtml(s.name)}</td>
+                        <td>${escapeHtml(s.branch)}</td>
+                        <td><strong>${escapeHtml(s.soft_skill_score)}%</strong></td>
+                        <td><span class="badge ${badgeClass}">${escapeHtml(s.soft_skill_grade)}</span></td>
+                        <td>${escapeHtml(s.email)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Failed to load behavioral records:", err);
+            }
+        }
+
+        function resetBehavioralFilters() {
+            document.getElementById('behBranch').value = '';
+            document.getElementById('behScore').value = '';
+            document.getElementById('behStatus').value = 'any';
+            loadBehavioralStudents();
+        }
+
+        loadAcademicStudents();
 
         function logout() {
             sessionStorage.clear();

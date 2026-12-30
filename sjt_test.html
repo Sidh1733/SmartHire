@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire - Situational Judgement Test (SJT)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f0f2f5; padding-bottom: 50px; }
+        .top-bar { background: #1e3c72; color: white; padding: 15px 30px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .top-bar .title { font-size: 17px; font-weight: 600; }
+        .timer-box { font-size: 16px; font-weight: bold; background: #e74c3c; padding: 6px 14px; border-radius: 6px; letter-spacing: 0.5px; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+        .instructions { background: white; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .instructions h3 { color: #1e3c72; margin-bottom: 8px; }
+        .instructions p { color: #555; font-size: 14px; line-height: 1.5; }
+        .q-card { background: white; padding: 25px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .q-title { font-size: 15px; font-weight: 600; color: #1e3c72; margin-bottom: 15px; line-height: 1.5; }
+        .option-label { display: flex; align-items: flex-start; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s ease; font-size: 14px; color: #334155; line-height: 1.4; }
+        .option-label:hover { background: #f8fafc; border-color: #1e3c72; }
+        .option-label input { margin-right: 12px; margin-top: 3px; accent-color: #1e3c72; transform: scale(1.1); }
+        button#submitTestBtn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; transition: background 0.2s ease; margin-top: 10px; }
+        button#submitTestBtn:hover { background: #219150; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-card {
+            background: #ffffff;
+            width: 90%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: scale(0.9);
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popUp { to { transform: scale(1); } }
+        .icon-circle {
+            width: 70px; height: 70px;
+            background: #dcfce7; color: #16a34a;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 20px; font-size: 36px; font-weight: bold;
+        }
+        .modal-card h2 { color: #1e293b; font-size: 22px; margin-bottom: 8px; }
+        .modal-card p.subtitle { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+        .result-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 24px; }
+        .result-score { font-size: 38px; font-weight: 800; color: #1e3c72; line-height: 1; margin-bottom: 8px; }
+        .result-tier { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #dbeafe; color: #1e40af; }
+        .modal-btn { width: 100%; padding: 13px; background: #1e3c72; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .modal-btn:hover { background: #2a5298; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="title">SmartHire: Situational Judgement Evaluation</div>
+        <div class="timer-box" id="timer">Time Left: 15:00</div>
+    </div>
+
+    <div class="container">
+        <div class="instructions">
+            <h3>Assessment Instructions</h3>
+            <p>
+                You are presented with 10 workplace scenarios. Select the action that demonstrates
+                effective communication, team ownership, and professional ethics.
+            </p>
+        </div>
+
+        <form id="sjtForm">
+            <div id="questionsContainer"></div>
+            <button type="submit" id="submitTestBtn">Submit Assessment</button>
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <div class="icon-circle">✓</div>
+            <h2>Assessment Completed!</h2>
+            <p class="subtitle">Your situational responses have been evaluated and recorded.</p>
+
+            <div class="result-box">
+                <div class="result-score" id="modalScore">100%</div>
+                <div class="result-tier" id="modalTier">Client-Ready (Top Tier)</div>
+            </div>
+
+            <button class="modal-btn" onclick="redirectToDashboard()">Return to Dashboard</button>
+        </div>
+    </div>
+
+    <script>
+        const token = sessionStorage.getItem('jwtToken');
+        const role = sessionStorage.getItem('userRole');
+        const userPrn = sessionStorage.getItem('loggedInUser');
+
+        if (!token || role !== 'student') {
+            window.location.href = '/login.html';
+        }
+
+        const questions = [
+            {
+                id: "q1",
+                scenario: "1. You discover a critical bug in production two hours before a scheduled client demonstration. What is your immediate action?",
+                options: [
+                    { key: "a", text: "Ignore it and hope the client doesn't trigger that specific workflow." },
+                    { key: "b", text: "Notify the technical lead immediately, provide logs, and propose a hotfix or rollback contingency plan." },
+                    { key: "c", text: "Quietly rewrite the production database records without informing the team." },
+                    { key: "d", text: "Tell the client directly that engineering delivered broken software." }
+                ]
+            },
+            {
+                id: "q2",
+                scenario: "2. A teammate fails to submit their API module on time, blocking your sprint feature. How do you respond?",
+                options: [
+                    { key: "a", text: "Complain loudly during standup and accuse the teammate of slacking." },
+                    { key: "b", text: "Stop working entirely and wait until they eventually push their code." },
+                    { key: "c", text: "Check in with the teammate privately to understand the blocker and use mock data to continue your progress." },
+                    { key: "d", text: "Take over their code without asking and delete their repository branch." }
+                ]
+            },
+            {
+                id: "q3",
+                scenario: "3. A client requests a major feature change that is not in the signed sprint contract. How do you handle it?",
+                options: [
+                    { key: "a", text: "Agree immediately without consulting the project manager." },
+                    { key: "b", text: "Acknowledge the requirement, explain the scope boundary, and escalate to the PM for formal change approval." },
+                    { key: "c", text: "Tell the client their idea is terrible and refuse to talk." },
+                    { key: "d", text: "Work overtime quietly without logging hours to hide the extra work." }
+                ]
+            },
+            {
+                id: "q4",
+                scenario: "4. You are assigned a legacy codebase written in a framework you have never used before. What is your strategy?",
+                options: [
+                    { key: "a", text: "Demand that the team rewrite the entire project in your favorite language." },
+                    { key: "b", text: "Complain to HR that your skills are being mismatched." },
+                    { key: "c", text: "Pretend to understand and copy-paste unverified code from online forums." },
+                    { key: "d", text: "Review documentation, write unit tests to understand existing behavior, and seek guidance from a senior developer." }
+                ]
+            },
+            {
+                id: "q5",
+                scenario: "5. During a code review, a senior developer gives critical feedback that requires refactoring your PR. What do you do?",
+                options: [
+                    { key: "a", text: "Review the feedback objectively, discuss alternative trade-offs politely, and implement best practices." },
+                    { key: "b", text: "Take the criticism personally and refuse to speak to the reviewer." },
+                    { key: "c", text: "Close the pull request and merge the code directly to main." },
+                    { key: "d", text: "Argue in public channels that style guides are a waste of time." }
+                ]
+            },
+            {
+                id: "q6",
+                scenario: "6. You realize you made an estimation error and will miss your release commitment by 2 days. What do you do?",
+                options: [
+                    { key: "a", text: "Say nothing and turn off notifications on the release date." },
+                    { key: "b", text: "Rush unfinished, untested code into production to claim you met the deadline." },
+                    { key: "c", text: "Proactively inform the team lead at the earliest sign, explain the cause, and present a revised delivery plan." },
+                    { key: "d", text: "Blame infrastructure outages for your delay." }
+                ]
+            },
+            {
+                id: "q7",
+                scenario: "7. You notice sensitive API keys committed to a public GitHub repository. What is the correct procedure?",
+                options: [
+                    { key: "a", text: "Assume someone else will deal with it." },
+                    { key: "b", text: "Immediately alert the DevOps/security lead, revoke and rotate the credential, and clean git history." },
+                    { key: "c", text: "Post about it on social media." },
+                    { key: "d", text: "Delete the local folder on your laptop." }
+                ]
+            },
+            {
+                id: "q8",
+                scenario: "8. Two senior team members give you completely contradictory instructions on system design. How do you resolve this?",
+                options: [
+                    { key: "a", text: "Schedule a brief sync with both engineers to present the trade-offs and align on a consensus decision." },
+                    { key: "b", text: "Pick whichever is easier and ignore the other person completely." },
+                    { key: "c", text: "Complain about both engineers to management." },
+                    { key: "d", text: "Halt all work until they notice and start fighting." }
+                ]
+            },
+            {
+                id: "q9",
+                scenario: "9. You complete your sprint deliverables two days ahead of schedule. What is the most proactive next step?",
+                options: [
+                    { key: "a", text: "Leave work early and play games for the remaining days." },
+                    { key: "b", text: "Start refactoring unrelated code without discussing with the team." },
+                    { key: "c", text: "Keep quiet so management doesn't give you more tasks." },
+                    { key: "d", text: "Inform your team lead, assist teammates with testing or blockers, and work on technical debt documentation." }
+                ]
+            },
+            {
+                id: "q10",
+                scenario: "10. You accidentally expose a test database containing dummy records to an unauthorized internal network. What do you do?",
+                options: [
+                    { key: "a", text: "Delete the logs to avoid getting blamed." },
+                    { key: "b", text: "Own the mistake immediately, notify the infrastructure team, patch the security group, and write a post-mortem." },
+                    { key: "c", text: "Pretend you were hacked by an external party." },
+                    { key: "d", text: "Wait to see if anyone notices before admitting it." }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('questionsContainer');
+        questions.forEach(q => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.innerHTML = `
+                <div class="q-title">${q.scenario}</div>
+                ${q.options.map(opt => `
+                    <label class="option-label">
+                        <input type="radio" name="${q.id}" value="${opt.key}" required>
+                        <span>${opt.text}</span>
+                    </label>
+                `).join('')}
+            `;
+            container.appendChild(card);
+        });
+
+        async function submitAssessment() {
+            clearInterval(countdown);
+
+            const submitBtn = document.getElementById('submitTestBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting Assessment...";
+
+            const formData = new FormData(document.getElementById('sjtForm'));
+            const answers = {};
+            questions.forEach(q => {
+                answers[q.id] = formData.get(q.id);
+            });
+
+            try {
+                const res = await fetch('/api/submit_sjt', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ prn: userPrn, answers })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    document.getElementById('modalScore').textContent = `${data.score}%`;
+                    document.getElementById('modalTier').textContent = data.grade;
+
+                    const tierEl = document.getElementById('modalTier');
+                    if (data.score >= 80) {
+                        tierEl.style.background = '#dbeafe';
+                        tierEl.style.color = '#1e40af';
+                    } else if (data.score >= 60) {
+                        tierEl.style.background = '#fef3c7';
+                        tierEl.style.color = '#92400e';
+                    } else {
+                        tierEl.style.background = '#fee2e2';
+                        tierEl.style.color = '#991b1b';
+                    }
+
+                    document.getElementById('resultModal').style.display = 'flex';
+                } else {
+                    alert(data.error || "Failed to submit assessment.");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Submit Assessment";
+                }
+            } catch (err) {
+                alert("Server error. Please ensure the backend is running.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Assessment";
+            }
+        }
+
+        // 15-Minute Countdown Timer (bypasses required validation on timeout)
+        let timeLeft = 15 * 60;
+        const timerEl = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timerEl.textContent = `Time Left: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (timeLeft <= 0) {
+                submitAssessment();
+            }
+        }, 1000);
+
+        document.getElementById('sjtForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitAssessment();
+        });
+
+        function redirectToDashboard() {
+            window.location.href = '/student_dashboard.html';
+        }
+    </script>
+</body>
+</html>
